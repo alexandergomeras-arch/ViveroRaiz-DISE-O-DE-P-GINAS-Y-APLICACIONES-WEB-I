@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo | Vivero Raíz</title>
+<meta name="description" content="Catálogo de plantas generado desde XML con XSLT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Vivero Raíz</a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Nosotros</a></li>
+      <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
+      <li><a href="contact.html">Contacto</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="contenido">
+<h1>Catálogo</h1>
+<p>Este catálogo se genera en el navegador: <code>datos.xml</code> se transforma con <code>catalogo.xsl</code>.</p>
+<section id="catalogo" aria-live="polite" aria-label="Catálogo de plantas">
+  <p>Cargando catálogo…</p>
+</section>
+<noscript><p class="err">El catálogo necesita JavaScript para aplicar la transformación XSLT.</p></noscript>
+</main>
+<footer class="site-footer">
+  <p>&copy; 2026 Vivero Raíz · Proyecto final, UCATEBA · Diseño de Páginas y Aplicaciones Web I</p>
+</footer>
+</body>
+</html>

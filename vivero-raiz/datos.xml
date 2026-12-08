@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plantas xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="datos.xsd">
+  <planta id="p1" categoria="Sombra">
+    <nombre>Monstera deliciosa</nombre>
+    <descripcion>Hojas grandes con aberturas naturales. Ideal para salas luminosas sin sol directo.</descripcion>
+    <luz>Indirecta</luz>
+    <riego>Semanal</riego>
+    <precio>850.00</precio>
+    <stock>12</stock>
+  </planta>
+  <planta id="p2" categoria="Sombra">
+    <nombre>Pothos dorado</nombre>
+    <descripcion>Enredadera muy resistente que tolera poca luz y descuidos de riego.</descripcion>
+    <luz>Baja</luz>
+    <riego>Cada 10 días</riego>
+    <precio>350.00</precio>
+    <stock>30</stock>
+  </planta>
+  <planta id="p3" categoria="Suculenta">
+    <nombre>Echeveria elegans</nombre>
+    <descripcion>Roseta compacta de color azul grisáceo. Almacena agua en sus hojas.</descripcion>
+    <luz>Directa</luz>
+    <riego>Quincenal</riego>
+    <precio>250.00</precio>
+    <stock>25</stock>
+  </planta>
+  <planta id="p4" categoria="Aromática">
+    <nombre>Albahaca genovesa</nombre>
+    <descripcion>Hierba aromática para cocina. Se cosecha a las seis semanas.</descripcion>
+    <luz>Directa</luz>
+    <riego>Cada 2 días</riego>
+    <precio>180.00</precio>
+    <stock>40</stock>
+  </planta>
+  <planta id="p5" categoria="Sombra">
+    <nombre>Sansevieria trifasciata</nombre>
+    <descripcion>Lengua de suegra: purifica el aire y casi no necesita cuidados.</descripcion>
+    <luz>Baja</luz>
+    <riego>Quincenal</riego>
+    <precio>600.00</precio>
+    <stock>18</stock>
+  </planta>
+  <planta id="p6" categoria="Floración">
+    <nombre>Orquídea Phalaenopsis</nombre>
+    <descripcion>Floración que dura meses. Se riega por inmersión breve.</descripcion>
+    <luz>Indirecta</luz>
+    <riego>Semanal</riego>
+    <precio>1450.00</precio>
+    <stock>8</stock>
+  </planta>
+  <planta id="p7" categoria="Suculenta">
+    <nombre>Aloe vera</nombre>
+    <descripcion>Planta medicinal de crecimiento rápido, perfecta para balcones soleados.</descripcion>
+    <luz>Directa</luz>
+    <riego>Quincenal</riego>
+    <precio>420.00</precio>
+    <stock>15</stock>
+  </planta>
+</plantas>

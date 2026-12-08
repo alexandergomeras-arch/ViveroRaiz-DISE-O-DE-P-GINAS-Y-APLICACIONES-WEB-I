@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Vivero Raíz</title>
+<meta name="description" content="Escríbanos para consultas y pedidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Vivero Raíz</a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="about.html">Nosotros</a></li>
+      <li><a href="catalog.html">Catálogo</a></li>
+      <li><a href="contact.html" aria-current="page">Contacto</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="contenido">
+<h1>Contacto</h1>
+<form id="form-contacto" novalidate>
+  <div><label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" type="text" required minlength="3" autocomplete="name" aria-describedby="e-nombre">
+    <p class="err" id="e-nombre" role="alert"></p></div>
+  <div><label for="correo">Correo electrónico</label>
+    <input id="correo" name="correo" type="email" required autocomplete="email" aria-describedby="e-correo">
+    <p class="err" id="e-correo" role="alert"></p></div>
+  <div><label for="telefono">Teléfono</label>
+    <input id="telefono" name="telefono" type="tel" required pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="809-555-1234" autocomplete="tel" aria-describedby="e-telefono">
+    <p class="err" id="e-telefono" role="alert"></p></div>
+  <div><label for="asunto">Asunto</label>
+    <select id="asunto" name="asunto" required aria-describedby="e-asunto">
+      <option value="">Seleccione…</option><option>Consulta de planta</option><option>Pedido</option><option>Otro</option>
+    </select>
+    <p class="err" id="e-asunto" role="alert"></p></div>
+  <div><label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" aria-describedby="e-mensaje"></textarea>
+    <p class="err" id="e-mensaje" role="alert"></p></div>
+  <button class="btn" type="submit">Enviar mensaje</button>
+</form>
+<p id="exito" class="ok" role="status" hidden>Mensaje enviado. Le responderemos en un plazo de 24 horas.</p>
+</main>
+<footer class="site-footer">
+  <p>&copy; 2026 Vivero Raíz · Proyecto final, UCATEBA · Diseño de Páginas y Aplicaciones Web I</p>
+</footer>
+</body>
+</html>

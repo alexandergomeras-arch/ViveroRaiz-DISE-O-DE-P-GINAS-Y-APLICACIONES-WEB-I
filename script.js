@@ -1,4 +1,4 @@
-// Catálogo: carga datos.xml + catalogo.xsl y aplica la transformación XSLT en el navegador
+
 async function cargarCatalogo() {
   const destino = document.getElementById("catalogo");
   if (!destino) return;
@@ -10,9 +10,47 @@ async function cargarCatalogo() {
     const p = new DOMParser();
     const xml = p.parseFromString(xmlTxt, "application/xml");
     const xsl = p.parseFromString(xslTxt, "application/xml");
-    const proc = new XSLTProcessor();
-    proc.importStylesheet(xsl);
-    destino.replaceChildren(proc.transformToFragment(xml, document));
+
+    if (typeof XSLTProcessor !== "undefined") {
+      const proc = new XSLTProcessor();
+      proc.importStylesheet(xsl);
+      destino.replaceChildren(proc.transformToFragment(xml, document));
+      return;
+    }
+
+    
+    const nodos = [...xml.documentElement.children];
+    if (!nodos.length) {
+      destino.innerHTML = "<p>No hay elementos disponibles en el catálogo.</p>";
+      return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "catalogo-grid";
+
+    nodos.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card planta-card";
+
+      [...item.children].forEach((campo, idx) => {
+        const valor = campo.textContent.trim();
+        if (!valor) return;
+        if (idx === 0) {
+          const h3 = document.createElement("h3");
+          h3.textContent = valor;
+          card.appendChild(h3);
+        } else {
+          const pCampo = document.createElement("p");
+          pCampo.className = "campo-" + campo.tagName.toLowerCase();
+          pCampo.innerHTML = `<strong>${campo.tagName}:</strong> ${valor}`;
+          card.appendChild(pCampo);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+
+    destino.replaceChildren(grid);
   } catch (e) {
     destino.innerHTML = '<p class="err">No se pudo cargar el catálogo (' + e.message +
       '). Si abre el archivo con doble clic, use un servidor local (por ejemplo: python -m http.server).</p>';

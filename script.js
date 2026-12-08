@@ -1,4 +1,4 @@
-
+// Catálogo: aplica XSLTProcessor si existe y, si el navegador lo bloqueó, replica catalogo.xsl exactamente
 async function cargarCatalogo() {
   const destino = document.getElementById("catalogo");
   if (!destino) return;
@@ -18,39 +18,102 @@ async function cargarCatalogo() {
       return;
     }
 
-    
-    const nodos = [...xml.documentElement.children];
-    if (!nodos.length) {
-      destino.innerHTML = "<p>No hay elementos disponibles en el catálogo.</p>";
-      return;
-    }
+    // Réplica exacta de catalogo.xsl para navegadores sin XSLTProcessor
+    const plantas = [...xml.querySelectorAll("plantas > planta")].map(pl => ({
+      categoria: pl.getAttribute("categoria") || "",
+      nombre: pl.querySelector("nombre")?.textContent.trim() || "",
+      descripcion: pl.querySelector("descripcion")?.textContent.trim() || "",
+      luz: pl.querySelector("luz")?.textContent.trim() || "",
+      riego: pl.querySelector("riego")?.textContent.trim() || "",
+      precio: Number(pl.querySelector("precio")?.textContent.trim() || 0),
+      stock: Number(pl.querySelector("stock")?.textContent.trim() || 0)
+    }));
 
-    const grid = document.createElement("div");
-    grid.className = "catalogo-grid";
-
-    nodos.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "card planta-card";
-
-      [...item.children].forEach((campo, idx) => {
-        const valor = campo.textContent.trim();
-        if (!valor) return;
-        if (idx === 0) {
-          const h3 = document.createElement("h3");
-          h3.textContent = valor;
-          card.appendChild(h3);
-        } else {
-          const pCampo = document.createElement("p");
-          pCampo.className = "campo-" + campo.tagName.toLowerCase();
-          pCampo.innerHTML = `<strong>${campo.tagName}:</strong> ${valor}`;
-          card.appendChild(pCampo);
-        }
-      });
-
-      grid.appendChild(card);
+    const fmtPrecio = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
     });
 
-    destino.replaceChildren(grid);
+    // 1. Tarjetas ordenadas alfabéticamente por nombre (<xsl:sort select="nombre"/>)
+    const cardsDiv = document.createElement("div");
+    cardsDiv.className = "cards";
+    cardsDiv.setAttribute("role", "list");
+
+    [...plantas]
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"))
+      .forEach(pl => {
+        const article = document.createElement("article");
+        article.className = "card";
+        article.setAttribute("role", "listitem");
+
+        const spanTag = document.createElement("span");
+        spanTag.className = "tag";
+        spanTag.textContent = pl.categoria;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = pl.nombre;
+
+        const pDesc = document.createElement("p");
+        pDesc.textContent = pl.descripcion;
+
+        const pPrice = document.createElement("p");
+        pPrice.className = "price";
+        pPrice.textContent = `RD$ ${fmtPrecio.format(pl.precio)}`;
+
+        article.append(spanTag, h3, pDesc, pPrice);
+        cardsDiv.appendChild(article);
+      });
+
+    // 2. Título y tabla "Ficha de cuidados" en el orden original del XML
+    const h2Tabla = document.createElement("h2");
+    h2Tabla.id = "tabla-titulo";
+    h2Tabla.textContent = "Ficha de cuidados";
+
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "table-wrap";
+
+    const table = document.createElement("table");
+    table.setAttribute("aria-labelledby", "tabla-titulo");
+
+    const caption = document.createElement("caption");
+    caption.textContent = `Cuidados y disponibilidad de cada planta (${plantas.length} registros)`;
+
+    const thead = document.createElement("thead");
+    thead.innerHTML = `
+      <tr>
+        <th scope="col">Planta</th><th scope="col">Luz</th><th scope="col">Riego</th>
+        <th scope="col">Precio (RD$)</th><th scope="col">Stock</th>
+      </tr>
+    `;
+
+    const tbody = document.createElement("tbody");
+    plantas.forEach(pl => {
+      const tr = document.createElement("tr");
+
+      const thNombre = document.createElement("th");
+      thNombre.setAttribute("scope", "row");
+      thNombre.textContent = pl.nombre;
+
+      const tdLuz = document.createElement("td");
+      tdLuz.textContent = pl.luz;
+
+      const tdRiego = document.createElement("td");
+      tdRiego.textContent = pl.riego;
+
+      const tdPrecio = document.createElement("td");
+      tdPrecio.textContent = fmtPrecio.format(pl.precio);
+
+      const tdStock = document.createElement("td");
+      if (pl.stock < 10) tdStock.className = "low";
+      tdStock.textContent = pl.stock;
+
+      tr.append(thNombre, tdLuz, tdRiego, tdPrecio, tdStock);
+      tbody.appendChild(tr);
+    });
+
+    table.append(caption, thead, tbody);
+    tableWrap.appendChild(table);
+    destino.replaceChildren(cardsDiv, h2Tabla, tableWrap);
   } catch (e) {
     destino.innerHTML = '<p class="err">No se pudo cargar el catálogo (' + e.message +
       '). Si abre el archivo con doble clic, use un servidor local (por ejemplo: python -m http.server).</p>';
